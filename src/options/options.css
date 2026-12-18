@@ -28,9 +28,9 @@
   --warn: #d98324;
   --danger: #e5484d;
 
-  --font-sans: "阿里健康体2.0 中文 45 R", "阿里健康体2.0 中文", "Alibaba Health Font 2.0", "Alibaba PuHuiTi 3.0", "阿里巴巴普惠体 3.0", -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", system-ui, sans-serif;
   --font-serif: var(--font-sans);
-  --font-title: "Alibaba PuHuiTi 3.0 75 SemiBold", "Alibaba PuHuiTi 3.0 75S", "阿里巴巴普惠体 3.0 75 SemiBold", "Alibaba PuHuiTi 3.0", "阿里巴巴普惠体 3.0", var(--font-sans);
+  --font-title: var(--font-sans)
 
   --fs-xs: 11.5px; --fs-sm: 12.5px; --fs-md: 13.5px; --fs-base: 14px;
   --fs-lg: 16px; --fs-xl: 20px; --fs-display: 24px;
@@ -83,7 +83,7 @@ body {
   display: flex; align-items: center; justify-content: center;
   font-weight: 800; font-size: 14px; letter-spacing: -.5px;
 }
-.brand-name { display: block; font-family: var(--font-title); font-weight: 400; font-size: 14px; letter-spacing: -.2px }
+.brand-name { display: block; font-family: var(--font-title); font-weight: 600; font-size: 14px; letter-spacing: -.2px }
 .brand-sub { display: block; font-size: 11px; color: var(--ink-2); margin-top: 1px }
 
 .nav { display: flex; flex-direction: column; gap: 2px; flex: 1; overflow-y: auto; padding-right: 2px }
@@ -97,7 +97,7 @@ body {
   position: relative;
   display: flex; align-items: center; gap: 10px;
   padding: 7px 12px; border-radius: var(--r-md);
-  color: var(--ink); font-size: 13.5px; font-family: var(--font-title); font-weight: 400;
+  color: var(--ink); font-size: 13.5px; font-family: var(--font-title); font-weight: 600;
   cursor: pointer; border: none; background: none; text-align: left; width: 100%;
   font-family: inherit;
   transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
@@ -120,7 +120,7 @@ body {
 }
 .content-head h1 {
   font-family: var(--font-title);
-  font-size: 24px; font-weight: 400; letter-spacing: -.01em
+  font-size: 24px; font-weight: 600; letter-spacing: -.01em
 }
 .content-desc { color: var(--ink-2); font-size: 13px; margin-top: 6px !important; line-height: 1.55; max-width: 640px }
 .version-chip {
@@ -246,7 +246,7 @@ body {
 .stat-label { font-size: var(--fs-xs); color: var(--ink-2); letter-spacing: .04em }
 .stat-value {
   font-family: var(--font-title);
-  font-size: 26px; font-weight: 400; line-height: 1.2;
+  font-size: 26px; font-weight: 600; line-height: 1.2;
   color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 4px;
   letter-spacing: -.01em;
 }
@@ -260,7 +260,7 @@ body {
 .stat-en { font-size: 10px; letter-spacing: .14em; color: var(--ink-3); font-weight: 500; margin-top: 2px }
 .stat-value {
   font-family: var(--font-title);
-  font-size: 26px; font-weight: 400; line-height: 1.2;
+  font-size: 26px; font-weight: 600; line-height: 1.2;
   color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 4px;
   letter-spacing: -.01em;
 }
@@ -276,7 +276,7 @@ body {
 .mini-metrics { display: flex; align-items: flex-end; gap: 26px; flex-wrap: wrap }
 .mini-metric { min-width: 0 }
 .mini-num {
-  font: 400 19px/1.15 var(--font-title);
+  font: 600 19px/1.15 var(--font-title);
   color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 4px;
 }
 
@@ -569,7 +569,7 @@ body {
 }
 .acct-kpi-label { display: block; font-size: 11px; color: var(--ink-2); letter-spacing: .04em }
 .acct-kpi-value {
-  display: block; margin-top: 4px; font: 400 21px/1.15 var(--font-title);
+  display: block; margin-top: 4px; font: 600 21px/1.15 var(--font-title);
   color: var(--ink); font-variant-numeric: tabular-nums;
 }
 .acct-kpi-foot {
@@ -609,7 +609,7 @@ body {
   font-size: 10.5px; letter-spacing: .22em; color: #8fb6e8; font-weight: 300;
 }
 .studio-title {
-  font: 400 25px/1.2 var(--font-title); letter-spacing: -.4px; margin: 6px 0 4px;
+  font: 600 25px/1.2 var(--font-title); letter-spacing: -.4px; margin: 6px 0 4px;
   color: #f8fbff;
 }
 .studio-sub { font-size: 12.5px; color: #a9bdd9; max-width: 520px; line-height: 1.7 }
@@ -734,7 +734,7 @@ body {
   border: 1.5px dashed var(--line-strong); border-radius: 16px; background: #fbfdff;
   padding: 48px 20px; text-align: center; color: var(--ink-3);
 }
-.studio-empty-mark { font: 400 44px/1 var(--font-title); color: var(--accent-soft); text-shadow: 0 2px 10px rgba(74,155,245,.18) }
+.studio-empty-mark { font: 600 44px/1 var(--font-title); color: var(--accent-soft); text-shadow: 0 2px 10px rgba(74,155,245,.18) }
 .studio-empty p { margin-top: 10px; font-size: 14px;color: var(--ink-2); font-weight: 400 }
 .studio-empty span { display: block; margin-top: 6px; font-size: 12px }
 
@@ -836,12 +836,12 @@ body {
 }
 .viol-row { display: flex; gap: 14px; padding: 13px 2px; align-items: flex-start }
 .viol-row + .viol-row { border-top: 1px solid var(--line-soft) }
-.viol-rank { font: 400 15px/1.4 var(--font-title); color: var(--ink-3); width: 28px; flex: none; font-variant-numeric: tabular-nums; letter-spacing: .02em }
+.viol-rank { font: 600 15px/1.4 var(--font-title); color: var(--ink-3); width: 28px; flex: none; font-variant-numeric: tabular-nums; letter-spacing: .02em }
 .viol-row-main { flex: 1; min-width: 0 }
 .viol-row-top { display: flex; align-items: center; gap: 12px }
 .viol-handle { font-family: var(--font-title); color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .viol-handle:hover { color: var(--accent-deep) }
-.viol-count { font: 400 14px/1 var(--font-title); color: var(--ink); font-variant-numeric: tabular-nums }
+.viol-count { font: 600 14px/1 var(--font-title); color: var(--ink); font-variant-numeric: tabular-nums }
 .viol-row-top .link-btn { margin-left: auto; flex: none }
 .viol-row-bar { height: 5px; border-radius: 999px; background: var(--paper-deep); overflow: hidden; margin: 8px 0 7px }
 .viol-row-bar i { display: block; height: 100%; border-radius: 999px; animation: xenv-grow .5s cubic-bezier(.2, .8, .2, 1) both; transform-origin: left }
@@ -894,7 +894,7 @@ body {
 }
 .sched-eyebrow { font-size: 10.5px; letter-spacing: .2em; color: var(--sc-ink-3); font-weight: 300 }
 .sched-title {
-  font: 400 25px/1.2 var(--font-title);
+  font: 600 25px/1.2 var(--font-title);
   letter-spacing: -.4px; margin: 6px 0 6px; color: var(--sc-ink);
 }
 .sched-sub { font-size: 12.5px; color: var(--sc-ink-2); line-height: 1.7; max-width: 580px }

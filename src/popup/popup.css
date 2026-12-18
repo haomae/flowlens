@@ -1,0 +1,11 @@
+body {
+  width: 340px;
+  font-family: -apple-system, "SF Pro Text", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+  background: #f4f8fe;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+* { box-sizing: border-box }
+.wrap { padding: 16px }
+.head-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px }
+.note { font-size: 11px; margin: 12px 0 0; text-align: center; line-height: 1.7 }

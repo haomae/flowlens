@@ -1,0 +1,18 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# misc
+.DS_Store
+*.log
+.screenshots/
+.trae-html-share-packages/
+
+# internal docs
+AGENTS.md
+AUTOMATION_AUDIT.md
+docs/
+img/
+x-posts/

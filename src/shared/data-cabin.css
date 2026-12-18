@@ -1,0 +1,160 @@
+/* ═══════════ 数据舱（options + sidepanel 共用） ═══════════ */
+.dc {
+  background: #ffffff;
+  border: 1px solid #dce8f7;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 0 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42,.05), 0 8px 20px rgba(15, 23, 42,.07);
+  container-type: inline-size;
+  container-name: dc;
+}
+
+/* 舱头：深墨带 */
+.dc-head {
+  display: flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 14px;
+  background: #0f172a; color: #f4f8fe;
+}
+.dc-head__title { font-size: 12px; font-weight: 600; letter-spacing: .18em }
+.dc-head__date { margin-left: auto; font: 400 11px Georgia, "Songti SC", serif; color: rgba(248, 250, 252,.55) }
+.dc-head__pulse { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; flex-shrink: 0 }
+.dc-head__pulse--on { background: #5b9df5; animation: dcPulse 2.4s ease-in-out infinite }
+@keyframes dcPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(91,157,245,.45) }
+  50% { box-shadow: 0 0 0 4px rgba(91,157,245,0) }
+}
+
+/* 层一：账本网格 */
+.dc-hero { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #dce8f7 }
+.dc-hero__cell {
+  display: flex; flex-direction: column; gap: 6px;
+  min-height: 86px; padding: 12px;
+  border-right: 1px solid rgba(15, 23, 42,.07);
+  border-bottom: 1px solid rgba(15, 23, 42,.07);
+}
+.dc-hero__cell:nth-child(2n) { border-right: 0 }
+.dc-hero__cell:nth-child(n+3) { border-bottom: 0 }
+.dc-hero__label { font-size: 10px; font-weight: 600; letter-spacing: .14em; color: #94a3b8 }
+.dc-hero__num {
+  font: 400 30px/1 Georgia, "Songti SC", serif;
+  color: #0f172a; letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+.dc-hero__num em { font-style: normal; font-size: 13px; color: #475569; margin-left: 2px }
+.dc-hero__num--amber { color: #d98324 }
+.dc-hero__num--green { color: #2e9e6b }
+.dc-hero__foot { font-size: 11px; color: #475569; margin-top: auto }
+.dc-hero__quota { display: flex; align-items: center; gap: 10px }
+.dc-hero__quotaMeta { display: flex; flex-direction: column; gap: 4px; min-width: 0 }
+.dc-hero__quotaMeta .dc-hero__num { font-size: 22px }
+
+/* conic 环形进度 */
+.dc-ring {
+  --p: 0;
+  position: relative; flex: none;
+  display: grid; place-items: center;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: conic-gradient(#4a9bf5 calc(var(--p) * 1%), #dbe7f5 0);
+}
+.dc-ring::before {
+  content: ''; grid-area: 1/1;
+  width: 42px; height: 42px; border-radius: 50%; background: #ffffff;
+}
+.dc-ring__txt { grid-area: 1/1; z-index: 1; font: 400 12px Georgia, "Songti SC", serif; color: #0f172a }
+.dc-ring--warn { background: conic-gradient(#e5484d calc(var(--p) * 1%), #dbe7f5 0) }
+.dc-ring--flat { background: #eaf2fd }
+
+/* 层二：分析条带 */
+.dc-an { padding: 4px 14px 2px }
+.dc-band { padding: 12px 0; border-top: 1px solid rgba(220, 232, 247,.6) }
+.dc-band:first-child { border-top: 0 }
+.dc-band__label {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 0 0 10px; font-size: 10px; font-weight: 600; letter-spacing: .16em; color: #475569;
+}
+.dc-band__label small { font: 400 10px Georgia, "Songti SC", serif; color: #94a3b8; letter-spacing: 0 }
+.dc-an-empty { padding: 20px 0 18px; font-size: 12px; color: #475569; line-height: 1.7 }
+.dc-an__grid { display: grid; grid-template-columns: 1fr }
+
+/* 分段条（纸色缝） */
+.dc-seg { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #dbe7f5 }
+.dc-seg__i { width: calc(var(--w) * 1%); background: var(--c) }
+.dc-seg__i + .dc-seg__i { border-left: 2px solid #ffffff }
+.dc-seg__legend { display: flex; gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; flex-wrap: wrap }
+.dc-seg__legend li { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #475569 }
+.dc-seg__legend li::before { content: ''; width: 6px; height: 6px; border-radius: 2px; background: var(--c) }
+.dc-seg__legend b { font: 400 12px Georgia, "Songti SC", serif; color: #0f172a }
+
+/* 迷你柱图 */
+.dc-bars { display: flex; align-items: flex-end; gap: 3px; height: 48px }
+.dc-bars__b {
+  flex: 1 1 0; height: calc(var(--h) * 1%);
+  min-height: 2px; border-radius: 2px 2px 0 0;
+  background: #d8cfba; transition: height .3s ease;
+}
+.dc-bars__b--hot { background: #2e9e6b }
+.dc-bars__axis {
+  display: flex; justify-content: space-between;
+  margin-top: 6px; font: 400 10px Georgia, "Songti SC", serif; color: #94a3b8;
+}
+
+/* 作者 Top */
+.dc-top { display: grid; gap: 10px }
+.dc-top__row { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: center }
+.dc-top__rank { font: 400 12px Georgia, "Songti SC", serif; color: #94a3b8 }
+.dc-top__meta { display: flex; justify-content: space-between; font-size: 12px; color: #0f172a; margin-bottom: 4px }
+.dc-top__meta b { font: 400 12px Georgia, "Songti SC", serif; color: #4a9bf5 }
+.dc-top__track { height: 6px; border-radius: 3px; background: #dbe7f5; overflow: hidden }
+.dc-top__fill { display: block; height: 100%; width: calc(var(--w) * 1%); background: #4a9bf5; border-radius: 3px }
+.dc-top__row:nth-child(2) .dc-top__fill { opacity: .72 }
+.dc-top__row:nth-child(3) .dc-top__fill { opacity: .48 }
+.dc-top__row:nth-child(4) .dc-top__fill { opacity: .36 }
+.dc-top__row:nth-child(5) .dc-top__fill { opacity: .26 }
+
+/* 语气使用 */
+.dc-voice { display: grid; gap: 10px }
+.dc-voice__row { font-size: 12px }
+.dc-voice__row:nth-child(4n+1) { --c: #4a9bf5 }
+.dc-voice__row:nth-child(4n+2) { --c: #2e9e6b }
+.dc-voice__row:nth-child(4n+3) { --c: #d98324 }
+.dc-voice__row:nth-child(4n+4) { --c: #94a3b8 }
+.dc-voice__name { display: flex; align-items: center; gap: 6px; color: #0f172a; margin-bottom: 4px }
+.dc-voice__name::before { content: ''; width: 6px; height: 6px; border-radius: 2px; background: var(--c) }
+.dc-voice__count { float: right; font: 400 12px Georgia, "Songti SC", serif; color: #475569 }
+.dc-voice__track { height: 6px; background: #dbe7f5; border-radius: 3px; overflow: hidden }
+.dc-voice__fill { display: block; height: 100%; width: calc(var(--w) * 1%); background: var(--c) }
+.dc-voice__row--on .dc-voice__name::after {
+  content: '启用中'; font-size: 10px; color: #2e9e6b;
+  border: 1px solid currentColor; border-radius: 4px; padding: 1px 4px; margin-left: 2px;
+}
+
+/* 层三：明细索引 */
+.dc-index { border-top: 1px solid #dce8f7; background: #ffffff }
+.dc-index__row {
+  display: flex; align-items: center; cursor: pointer;
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(220, 232, 247,.6);
+  font-size: 13px; color: #0f172a;
+  transition: background .15s cubic-bezier(.2,.8,.2,1);
+}
+.dc-index__row:hover { background: #f6faff }
+.dc-index__row:last-child { border-bottom: 0 }
+.dc-index__row b { margin-left: auto; font: 400 14px Georgia, "Songti SC", serif; color: #475569 }
+.dc-index__row::after { content: '›'; font: 400 14px Georgia, "Songti SC", serif; color: #94a3b8; margin-left: 8px }
+.dc-index__row--todo b { color: #d98324 }
+.dc-index__row--done b { color: #2e9e6b }
+
+/* 宽容器：分析两栏（options 页天然更宽，直接两栏） */
+@container dc (min-width: 380px) {
+  .dc-hero__num { font-size: 32px }
+  .dc-hero__cell { min-height: 92px; padding: 14px }
+  .dc-bars { height: 56px }
+}
+.dc-an__grid--wide { grid-template-columns: 1fr 1fr; column-gap: 24px }
+.dc-an__grid--wide .dc-band:nth-child(n+3) { border-top: 1px solid rgba(220, 232, 247,.6) }
+.dc-an__grid--wide .dc-band:nth-child(2) { border-top: 0 }
+@media (max-width: 560px) {
+  .dc-an__grid--wide { grid-template-columns: 1fr }
+  .dc-an__grid--wide .dc-band:nth-child(2) { border-top: 1px solid rgba(220, 232, 247,.6) }
+}

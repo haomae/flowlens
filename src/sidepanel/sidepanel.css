@@ -325,3 +325,14 @@ body {
 .feed-empty svg{width:26px;height:26px;opacity:.4}
 .feed-empty .t{font-size:12.5px;color:#64748b}
 .feed-empty .d{font-size:11px;line-height:1.6;max-width:260px}
+
+/* GitHub 开源仓库入口 */
+.gh-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; flex: none;
+  border-radius: 999px; border: 1px solid #e6ecf4; background: #fff;
+  color: #1b2a3a; text-decoration: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+.gh-btn:hover { border-color: #c9d6e6; background: #f4f7fb; color: #1b2a3a }
+.brand-row .gh-btn { margin-left: auto }

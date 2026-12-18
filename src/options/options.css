@@ -325,6 +325,20 @@ body {
 .status-chip.on { color: var(--pine); background: var(--pine-soft) }
 .status-chip.off { color: var(--ink-3); background: var(--paper-deep) }
 
+/* ---------- GitHub 入口 ---------- */
+.content-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px }
+.content-head-actions { flex: none; padding-top: 6px }
+.gh-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid var(--line); border-radius: var(--r-pill);
+  background: var(--surface); color: var(--ink); text-decoration: none;
+  font: 400 12.5px/1 var(--font-body); padding: 7px 14px;
+  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.gh-btn:hover { border-color: var(--line-strong); background: var(--surface-hover); color: var(--ink) }
+.gh-btn svg { color: var(--ink-2) }
+.gh-btn-sm { padding: 4px 10px; font-size: 11.5px; margin-top: 8px }
+
 /* ---------- 列表 ---------- */
 .list-item {
   display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
